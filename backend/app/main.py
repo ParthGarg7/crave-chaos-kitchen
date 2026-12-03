@@ -28,15 +28,27 @@ async def lifespan(app: FastAPI):
     init_db()
     Base.metadata.create_all(bind=get_engine())
 
+    # Optional one-time seed for a fresh managed database (Neon, etc.).
+    # Enable by setting SEED_ON_STARTUP=true. init_db.py is idempotent — it
+    # skips any users/restaurants/reviews that already exist — so re-runs are
+    # safe, but set it back to false after the first successful boot to avoid
+    # re-seeding work on every cold start.
+    import os as _os
+    if _os.getenv("SEED_ON_STARTUP", "false").strip().lower() in ("1", "true", "yes"):
+        try:
+            from init_db import init_database
+            init_database()
+            logger.info("Startup seed: init_database() completed")
+        except Exception as _seed_exc:
+            logger.warning("Startup seed skipped/failed: %s", _seed_exc)
+
     # ── Startup housekeeping ─────────────────────────────────────────────────
     # Redis and PostgreSQL persist across restarts; flush stale observation
     # data so the UI only shows current-session logs.
     try:
         import redis as _redis_sync
-        _r = _redis_sync.Redis(
-            host=settings.REDIS_HOST,
-            port=settings.REDIS_PORT,
-            db=0,
+        _r = _redis_sync.Redis.from_url(
+            settings.redis_uri,
             decode_responses=True,
             socket_connect_timeout=3,
         )
@@ -211,9 +223,8 @@ async def detailed_health():
 
     # Check CRAVE Redis
     try:
-        r = redis_sync.Redis(
-            host=settings.REDIS_HOST, port=settings.REDIS_PORT,
-            db=0, socket_connect_timeout=2,
+        r = redis_sync.Redis.from_url(
+            settings.redis_uri, socket_connect_timeout=2,
         )
         r.ping()
         health["components"]["redis"] = "healthy"

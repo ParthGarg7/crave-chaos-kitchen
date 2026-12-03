@@ -22,7 +22,7 @@ def init_db() -> None:
     global _engine, _SessionLocal
     from app.core.config import settings  # imported here to avoid circular deps at import time
     _engine = create_engine(
-        settings.DATABASE_URL,
+        settings.database_uri,
         pool_pre_ping=True,  # Verify connections before using
         pool_size=10,
         max_overflow=20,
