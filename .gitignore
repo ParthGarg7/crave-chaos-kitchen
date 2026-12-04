@@ -72,3 +72,4 @@ structure.txt
 # GitNexus-generated agent context (local only)
 CLAUDE.md
 AGENTS.md
+.neon

@@ -30,8 +30,8 @@
 | Service | URL |
 |---------|-----|
 | 🖥️ **App** | [crave-chaos-kitchen.vercel.app](https://crave-chaos-kitchen.vercel.app) |
-| ⚡ **Backend API** | [/api/v1/restaurants](https://crave-chaos-kitchen-api.onrender.com/api/v1/restaurants) |
-| 📚 **API Docs (Swagger)** | [/docs](https://crave-chaos-kitchen-api.onrender.com/docs) |
+| ⚡ **Backend API** | [/api/v1/restaurants](https://crave-chaos-kitchen.onrender.com/api/v1/restaurants) |
+| 📚 **API Docs (Swagger)** | [/docs](https://crave-chaos-kitchen.onrender.com/docs) |
 | 🤖 **AI Project Guide** | [/how-it-works](https://crave-chaos-kitchen.vercel.app/how-it-works) |
 
 > ⏳ The backend runs on Render's free tier, which sleeps after 15 minutes idle. The first request after a quiet spell can take ~30–60s to wake it; it's fast once warm.

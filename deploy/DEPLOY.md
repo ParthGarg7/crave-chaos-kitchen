@@ -57,7 +57,7 @@ The repo ships a Render Blueprint ([`render.yaml`](../render.yaml)) so this is a
 
 1. [dashboard.render.com](https://dashboard.render.com) → **New** → **Blueprint**.
 2. Connect your GitHub and select the `crave-chaos-kitchen` repo. Render reads `render.yaml` and
-   proposes a web service named **`crave-chaos-kitchen-api`** on the free plan.
+   proposes a web service named **`crave-chaos-kitchen`** on the free plan.
 3. It will ask you to fill the env vars marked "sync: false". Paste:
    | Key | Value |
    |-----|-------|
@@ -68,7 +68,7 @@ The repo ships a Render Blueprint ([`render.yaml`](../render.yaml)) so this is a
    `SECRET_KEY` is auto-generated; `SEED_ON_STARTUP` is pre-set to `true`.
 4. **Create** and wait for the first build (a few minutes — it builds the Docker image, runs table
    creation, and seeds the demo data because `SEED_ON_STARTUP=true`).
-5. When it's live, note the URL: `https://crave-chaos-kitchen-api.onrender.com`. Verify:
+5. When it's live, note the URL: `https://crave-chaos-kitchen.onrender.com`. Verify:
    - `/health` → `{"status":"healthy"}`
    - `/docs` → Swagger UI
    - `/api/v1/restaurants` → JSON list of restaurants (confirms seeding worked)
@@ -86,7 +86,7 @@ The repo ships a Render Blueprint ([`render.yaml`](../render.yaml)) so this is a
 3. **Environment Variables** → add:
    | Key | Value |
    |-----|-------|
-   | `VITE_API_BASE_URL` | `https://crave-chaos-kitchen-api.onrender.com` *(your Render URL, no trailing slash, no `/api`)* |
+   | `VITE_API_BASE_URL` | `https://crave-chaos-kitchen.onrender.com` *(your Render URL, no trailing slash, no `/api`)* |
 4. **Deploy.** You'll get `https://crave-chaos-kitchen.vercel.app` (or similar if the name was taken).
 5. If your actual Vercel URL differs from what you put in Render's `CORS_ORIGINS` / `FRONTEND_URL`,
    go back to Render → Environment, fix those two, and save (the service restarts automatically).
@@ -100,7 +100,7 @@ Render's free backend sleeps after 15 min idle, so a cold recruiter-click can ta
 A free uptime pinger keeps it awake within Render's 750 free hours/month:
 
 1. [cron-job.org](https://console.cron-job.org) (or [UptimeRobot](https://uptimerobot.com)) → sign up free.
-2. Create a job that GETs `https://crave-chaos-kitchen-api.onrender.com/health` every **10 minutes**.
+2. Create a job that GETs `https://crave-chaos-kitchen.onrender.com/health` every **10 minutes**.
 3. Done — the link stays responsive.
 
 > Note: Render's free tier spins down on inactivity by design; a pinger is the standard free workaround.

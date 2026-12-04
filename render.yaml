@@ -16,7 +16,7 @@
 
 services:
   - type: web
-    name: crave-chaos-kitchen-api
+    name: crave-chaos-kitchen
     runtime: docker
     plan: free
     region: oregon
