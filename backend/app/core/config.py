@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     SMTP_FROM: str = "noreply@crave-chaos-kitchen.local"
     
     # Database - PostgreSQL
+    # DATABASE_URL: full connection string set by managed providers (Neon, Render,
+    # Supabase, ...). When empty, the URL is composed from the POSTGRES_* parts
+    # below, which is how local Docker Compose runs. Set one OR the other.
+    DATABASE_URL: Optional[str] = None
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: str = "5432"
     POSTGRES_USER: str = "postgres"
@@ -44,17 +48,31 @@ class Settings(BaseSettings):
     POSTGRES_DB: str = "food_delivery"
     
     @property
-    def DATABASE_URL(self) -> str:
+    def database_uri(self) -> str:
+        """Resolved SQLAlchemy URL: the DATABASE_URL override if set, else composed from parts."""
+        if self.DATABASE_URL:
+            url = self.DATABASE_URL.strip()
+            # Managed providers often emit the legacy "postgres://" scheme;
+            # SQLAlchemy needs "postgresql://".
+            if url.startswith("postgres://"):
+                url = "postgresql://" + url[len("postgres://"):]
+            return url
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
     
     # Database - Redis
+    # REDIS_URL: full URL override (e.g. Upstash "rediss://default:<pw>@host:port").
+    # When empty, composed from the parts below (local Docker).
+    REDIS_URL: Optional[str] = None
     REDIS_HOST: str = "localhost"
     REDIS_PORT: int = 6379
     REDIS_DB: int = 0
     REDIS_PASSWORD: Optional[str] = None
     
     @property
-    def REDIS_URL(self) -> str:
+    def redis_uri(self) -> str:
+        """Resolved Redis URL: the REDIS_URL override if set, else composed from parts."""
+        if self.REDIS_URL:
+            return self.REDIS_URL.strip()
         if self.REDIS_PASSWORD:
             return f"redis://:{self.REDIS_PASSWORD}@{self.REDIS_HOST}:{self.REDIS_PORT}/{self.REDIS_DB}"
         return f"redis://{self.REDIS_HOST}:{self.REDIS_PORT}/{self.REDIS_DB}"

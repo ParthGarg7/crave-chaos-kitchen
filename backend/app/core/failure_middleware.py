@@ -7,7 +7,7 @@ import time
 import random
 from typing import Optional
 from fastapi import Request, Response
-from jose import JWTError, jwt
+import jwt  # PyJWT (see requirements.txt: python-jose had no fix for CVE-2026-85394)
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
@@ -101,7 +101,7 @@ class FailureSimulationMiddleware(BaseHTTPMiddleware):
             payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
             user_id = payload.get("sub")
             return str(user_id) if user_id is not None else None
-        except (JWTError, IndexError, ValueError):
+        except (jwt.PyJWTError, IndexError, ValueError):
             return None
     
     async def _inject_failure(

@@ -1,0 +1,55 @@
+# Render Blueprint — deploys the CRAVE backend (FastAPI) as a free web service.
+#
+# How to use:
+#   1. Render Dashboard → New → Blueprint → connect this repo.
+#   2. Render reads this file and creates the service below.
+#   3. Fill in the env vars marked "sync: false" (see deploy/.env.render.example):
+#        DATABASE_URL  → from Neon
+#        REDIS_URL     → from Upstash
+#        CORS_ORIGINS  → ["https://<your-vercel-app>.vercel.app"]
+#        FRONTEND_URL  → https://<your-vercel-app>.vercel.app
+#   4. First deploy: SEED_ON_STARTUP is "true" so the Neon DB gets seeded once.
+#      After the first successful boot, set it to "false" to skip re-seeding.
+#
+# Frontend is NOT here — it deploys separately on Vercel (static Vite build).
+# Postgres is NOT here — use Neon (Render's own free Postgres expires in 30 days).
+
+services:
+  - type: web
+    name: crave-chaos-kitchen-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DEBUG
+        value: "false"
+      - key: ENABLE_API_DOCS
+        value: "true"
+      - key: FAILURE_SIMULATOR_ENABLED
+        value: "true"
+      - key: SEED_ON_STARTUP
+        value: "true"          # set to "false" after the first successful boot
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: SECRET_KEY
+        generateValue: true     # Render generates a strong value; no need to set it
+      - key: DATABASE_URL
+        sync: false             # paste the Neon connection string
+      - key: REDIS_URL
+        sync: false             # paste the Upstash rediss:// URL
+      - key: CORS_ORIGINS
+        sync: false             # e.g. ["https://crave-chaos-kitchen.vercel.app"]
+      - key: FRONTEND_URL
+        sync: false             # e.g. https://crave-chaos-kitchen.vercel.app
+      # Integrations that stay dormant in this deployment:
+      - key: RABBITMQ_HOST
+        value: ""
+      - key: NIRAMAY_PUBLISH_ENABLED
+        value: "false"

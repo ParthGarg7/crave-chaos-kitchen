@@ -15,7 +15,7 @@
 [![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](https://redis.io)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docker.com)
 [![Release](https://img.shields.io/badge/Release-v2.1.0-22c55e?logo=github&logoColor=white)](https://github.com/ParthGarg7/crave-chaos-kitchen/releases/tag/v2.1.0)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Oracle%20Cloud-F80000?logo=oracle&logoColor=white)](https://crave-chaos-kitchen.duckdns.org)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://crave-chaos-kitchen.vercel.app)
 
 ---
 
@@ -23,16 +23,18 @@
 
 ## 🌐 Live Demo
 
-> **Deployed on Oracle Cloud Free Tier** - Ampere A1 (Arm) VM · HTTPS via Caddy + Let's Encrypt · Docker Compose · DuckDNS domain
+> **Deployed free, fully managed** - frontend on **Vercel** (global CDN) · backend on **Render** · PostgreSQL on **Neon** · Redis on **Upstash** · automatic HTTPS everywhere.
 
-### 🔗 **[crave-chaos-kitchen.duckdns.org](https://crave-chaos-kitchen.duckdns.org)**
+### 🔗 **[crave-chaos-kitchen.vercel.app](https://crave-chaos-kitchen.vercel.app)**
 
 | Service | URL |
 |---------|-----|
-| 🖥️ **App** | [crave-chaos-kitchen.duckdns.org](https://crave-chaos-kitchen.duckdns.org) |
-| ⚡ **Backend API** | [/api/v1/restaurants](https://crave-chaos-kitchen.duckdns.org/api/v1/restaurants) |
-| 📚 **API Docs (Swagger)** | [/docs](https://crave-chaos-kitchen.duckdns.org/docs) |
-| 🤖 **AI Project Guide** | [/how-it-works](https://crave-chaos-kitchen.duckdns.org/how-it-works) |
+| 🖥️ **App** | [crave-chaos-kitchen.vercel.app](https://crave-chaos-kitchen.vercel.app) |
+| ⚡ **Backend API** | [/api/v1/restaurants](https://crave-chaos-kitchen-api.onrender.com/api/v1/restaurants) |
+| 📚 **API Docs (Swagger)** | [/docs](https://crave-chaos-kitchen-api.onrender.com/docs) |
+| 🤖 **AI Project Guide** | [/how-it-works](https://crave-chaos-kitchen.vercel.app/how-it-works) |
+
+> ⏳ The backend runs on Render's free tier, which sleeps after 15 minutes idle. The first request after a quiet spell can take ~30–60s to wake it; it's fast once warm.
 
 **Try the full loop yourself:** log in as the customer and place an order → log in as the restaurant owner and accept it → mark it ready → log in as the driver and deliver it → watch the customer's timeline update live. Credentials are in [Demo Credentials](#demo-credentials) below.
 
@@ -133,7 +135,8 @@ Data:
 Packaging & deployment:
 - Everything runs in **Docker** containers orchestrated by Docker Compose (think: each service in its own labeled shipping container, one command starts the whole fleet).
 - Dev stack: postgres, redis, backend, frontend (hot reload), auto-injector.
-- Production stack (docker-compose.prod.yml): adds **Caddy**, a reverse proxy that terminates HTTPS with automatic Let's Encrypt certificates and serves the compiled frontend; only Caddy is exposed to the internet. Deployed on an Oracle Cloud Free Tier ARM VM with a DuckDNS domain.
+- Managed deploy (the live demo): frontend built and served by **Vercel**, backend on **Render**, PostgreSQL on **Neon**, Redis on **Upstash** — all free tiers, automatic HTTPS, no server to manage. See [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
+- Self-host option (docker-compose.prod.yml): the whole stack behind **Caddy** (automatic Let's Encrypt HTTPS) on any single Docker host — see the self-host section of the deploy guide.
 
 Quality:
 - 30+ backend tests (state machines, tokens, payments, rate limiting), TypeScript strict builds, and the whole order flow was verified end-to-end in a browser against the running stack.
@@ -290,7 +293,9 @@ docker compose up --build
 
 ### Deploy to production
 
-The [live demo](#-live-demo) runs exactly this way. A complete Oracle Cloud Free Tier guide (VM setup, both firewalls, DuckDNS domain, automatic HTTPS via Caddy) lives in [`deploy/DEPLOY.md`](deploy/DEPLOY.md):
+The live demo is deployed **free and fully managed** — frontend on Vercel, backend on Render, Postgres on Neon, Redis on Upstash. The complete step-by-step (accounts, env vars, seeding, keeping the backend warm) is in [`deploy/DEPLOY.md`](deploy/DEPLOY.md). The backend ships as a one-click Render Blueprint ([`render.yaml`](render.yaml)).
+
+Prefer to self-host the whole stack on a single machine instead? The same guide has a Docker Compose + Caddy section:
 
 ```bash
 cp deploy/.env.prod.example .env   # fill in real secrets

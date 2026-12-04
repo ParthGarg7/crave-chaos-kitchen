@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import toast from 'react-hot-toast';
+import { API_PREFIX } from '../config';
 
 /** Normalize FastAPI `detail` (string, object, or validation list) for UI. */
 export function formatApiDetail(detail: unknown): string {
@@ -28,7 +29,7 @@ export function setHealingInProgress(val: boolean) { _healingInProgress = val; }
 
 // Create axios instance
 const api: AxiosInstance = axios.create({
-  baseURL: '/api/v1',
+  baseURL: API_PREFIX,
   headers: {
     'Content-Type': 'application/json',
   },

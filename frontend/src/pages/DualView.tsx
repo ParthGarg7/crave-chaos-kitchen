@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import BrowsePage from './BrowsePage';
 import MetricsPanel from '../components/failure-simulator/MetricsPanel';
 import { FailureSimulatorMetrics } from '../types';
+import { API_PREFIX } from '../config';
 
 // ─── Demo credentials for each panel role ─────────────────────────────────────
 type PanelType = 'customer' | 'driver' | 'restaurant' | 'admin' | 'dev';
@@ -21,7 +22,7 @@ const PANELS: Record<PanelType, {
 
 // ─── Fetch helper that uses a specific token (not the global session) ─────────
 async function panelFetch<T>(token: string, path: string, params?: Record<string, string>): Promise<T> {
-  const url = new URL(`/api/v1${path}`, window.location.origin);
+  const url = new URL(`${API_PREFIX}${path}`, window.location.origin);
   if (params) Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   const res = await fetch(url.toString(), {
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -31,7 +32,7 @@ async function panelFetch<T>(token: string, path: string, params?: Record<string
 }
 
 async function panelPost<T>(token: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`/api/v1${path}`, {
+  const res = await fetch(`${API_PREFIX}${path}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
@@ -41,7 +42,7 @@ async function panelPost<T>(token: string, path: string, body?: unknown): Promis
 }
 
 async function panelPatch<T>(token: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`/api/v1${path}`, {
+  const res = await fetch(`${API_PREFIX}${path}`, {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
@@ -62,7 +63,7 @@ function usePanelAuth(email: string, password: string) {
     setToken(null);
     setUser(null);
     setError('');
-    fetch('/api/v1/auth/login', {
+    fetch(`${API_PREFIX}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),

@@ -28,7 +28,7 @@ class ObservationStore:
         
         try:
             self._redis = redis.from_url(
-                settings.REDIS_URL, 
+                settings.redis_uri,
                 encoding="utf-8", 
                 decode_responses=True
             )

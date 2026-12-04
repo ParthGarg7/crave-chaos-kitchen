@@ -24,5 +24,7 @@ COPY . .
 # Expose port
 EXPOSE 8000
 
-# Run the application (kept --reload as you asked)
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# Run the application. Binds $PORT when the platform provides one (Render sets it),
+# and falls back to 8000 for local Docker Compose. No --reload in the image;
+# the dev compose file overrides this command to add hot-reload.
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
