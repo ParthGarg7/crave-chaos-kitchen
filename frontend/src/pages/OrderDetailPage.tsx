@@ -186,53 +186,60 @@ const OrderDetailPage = () => {
               </div>
             </div>
 
-            <div className="relative">
-              <div className="absolute top-4 left-0 right-0 h-1" style={{ background: 'var(--bg-elevated)' }}>
-                <div
-                  className="h-full transition-all"
-                  style={{
-                    background: 'var(--accent-fire)',
-                    width: `${((safeIndex + 1) / statusSteps.length) * 100}%`,
-                  }}
-                />
-              </div>
-              <div className="relative flex justify-between">
-                {statusSteps.map((step, index) => (
-                  <div key={step.key} className="flex flex-col items-center">
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium"
-                      style={{
-                        background: index < safeIndex
-                          ? '#22c55e'
-                          : index === safeIndex
-                          ? '#ff4500'
-                          : 'var(--bg-elevated)',
-                        color: index <= safeIndex ? '#fff' : 'var(--text-muted)',
-                      }}
-                    >
-                      {index < safeIndex ? '✓' : step.icon}
-                    </div>
-                    <span
-                      style={{
-                        fontSize: '0.75rem', marginTop: 8, textAlign: 'center',
-                        width: 80, display: 'block',
-                        color: index < safeIndex
-                          ? '#22c55e'
-                          : index === safeIndex
-                          ? '#ff4500'
-                          : 'var(--text-muted, #6b7280)',
-                        fontWeight: index <= safeIndex ? 500 : 400,
-                      }}
-                    >
-                      {step.label}
-                    </span>
-                    {step.ts && index <= safeIndex && formatTime((order as Record<string, any>)[step.ts]) && (
-                      <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2, opacity: 0.8 }}>
-                        {formatTime((order as Record<string, any>)[step.ts])}
+            {/* Horizontally scrollable on narrow screens so the 7 steps never
+                get clipped or squished off a phone-width card. */}
+            <div
+              className="status-tracker-scroll"
+              style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 4 }}
+            >
+              <div className="relative" style={{ minWidth: 560 }}>
+                <div className="absolute top-4 left-0 right-0 h-1" style={{ background: 'var(--bg-elevated)' }}>
+                  <div
+                    className="h-full transition-all"
+                    style={{
+                      background: 'var(--accent-fire)',
+                      width: `${((safeIndex + 1) / statusSteps.length) * 100}%`,
+                    }}
+                  />
+                </div>
+                <div className="relative flex justify-between">
+                  {statusSteps.map((step, index) => (
+                    <div key={step.key} className="flex flex-col items-center">
+                      <div
+                        className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium"
+                        style={{
+                          background: index < safeIndex
+                            ? '#22c55e'
+                            : index === safeIndex
+                            ? '#ff4500'
+                            : 'var(--bg-elevated)',
+                          color: index <= safeIndex ? '#fff' : 'var(--text-muted)',
+                        }}
+                      >
+                        {index < safeIndex ? '✓' : step.icon}
+                      </div>
+                      <span
+                        style={{
+                          fontSize: '0.75rem', marginTop: 8, textAlign: 'center',
+                          width: 80, display: 'block',
+                          color: index < safeIndex
+                            ? '#22c55e'
+                            : index === safeIndex
+                            ? '#ff4500'
+                            : 'var(--text-muted, #6b7280)',
+                          fontWeight: index <= safeIndex ? 500 : 400,
+                        }}
+                      >
+                        {step.label}
                       </span>
-                    )}
-                  </div>
-                ))}
+                      {step.ts && index <= safeIndex && formatTime((order as Record<string, any>)[step.ts]) && (
+                        <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2, opacity: 0.8 }}>
+                          {formatTime((order as Record<string, any>)[step.ts])}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
