@@ -210,12 +210,12 @@ export default function MenuPage({ restaurantId, cart, addToCart, updateQty, onV
 
     if (loading) {
         return (
-            <section style={{ minHeight: '100vh', paddingTop: 64, display: 'grid', gridTemplateColumns: '30% 1fr' }}>
-                <aside style={{ padding: 'var(--space-xl)', borderRight: '1px solid rgba(255,255,255,0.04)' }}>
+            <section className="menu-split" style={{ minHeight: '100vh', paddingTop: 64, display: 'flex' }}>
+                <aside className="menu-sidebar" style={{ width: '30%', padding: 'var(--space-xl)', borderRight: '1px solid rgba(255,255,255,0.04)' }}>
                     <div className="skeleton" style={{ height: 100, borderRadius: 'var(--radius-md)', marginBottom: 16 }} />
                     <div className="skeleton" style={{ height: 200, borderRadius: 'var(--radius-md)' }} />
                 </aside>
-                <div style={{ padding: 'var(--space-xl)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)', alignContent: 'start' }}>
+                <div className="menu-items-grid" style={{ padding: 'var(--space-xl)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)', alignContent: 'start' }}>
                     {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="skeleton" style={{ height: 100, borderRadius: 'var(--radius-md)' }} />)}
                 </div>
             </section>
@@ -294,7 +294,7 @@ export default function MenuPage({ restaurantId, cart, addToCart, updateQty, onV
                             <h3 style={{ fontFamily: 'var(--font-sub)', fontStyle: 'italic', fontSize: '1.8rem', textTransform: 'capitalize' }}>{cat}</h3>
                             <span style={{ color: 'var(--text-muted)' }}>—</span>
                         </div>
-                        <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)' }}>
+                        <motion.div className="menu-items-grid" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)' }}>
                             {menuByCategory[cat].map(mi => {
                                 const inCart = cart.find(c => c.id === mi.id);
                                 const justAdded = addedId === mi.id;

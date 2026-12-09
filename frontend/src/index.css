@@ -404,6 +404,14 @@ img {
 }
 
 @media (max-width: 768px) {
+  .nav-links-desktop {
+    display: none !important;
+  }
+
+  .nav-hamburger-btn {
+    display: flex !important;
+  }
+
   .restaurant-grid {
     grid-template-columns: 1fr !important;
   }

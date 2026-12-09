@@ -209,6 +209,7 @@ function Navbar({ cartCount, onCartClick }: { cartCount: number; onCartClick: ()
   const [scrolled, setScrolled] = useState(false);
   const [bounce, setBounce] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const prevCount = useRef(cartCount);
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -222,6 +223,8 @@ function Navbar({ cartCount, onCartClick }: { cartCount: number; onCartClick: ()
     if (cartCount > prevCount.current) { setBounce(true); setTimeout(() => setBounce(false), 500); }
     prevCount.current = cartCount;
   }, [cartCount]);
+
+  useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
 
   // Close profile dropdown on outside click
   useEffect(() => {
@@ -249,15 +252,29 @@ function Navbar({ cartCount, onCartClick }: { cartCount: number; onCartClick: ()
       <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
         <button onClick={() => navigate('/')} style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.8rem', color: 'var(--accent-fire)', fontWeight: 700, letterSpacing: 2 }}>CRAVE</button>
         <div style={{ display: 'flex', gap: 'var(--space-lg)', alignItems: 'center' }}>
-          {navLinks.map(link => (
-            <button key={link.path} onClick={() => navigate(link.path)} style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: location.pathname === link.path ? 'var(--accent-cream)' : 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 2, position: 'relative', padding: '4px 0', transition: 'color 0.2s' }}>
-              {link.label}
-              {location.pathname === link.path && <motion.span layoutId="nav-underline" style={{ position: 'absolute', bottom: -2, left: 0, right: 0, height: 2, background: 'var(--accent-fire)', borderRadius: 1 }} />}
-            </button>
-          ))}
+          <div className="nav-links-desktop" style={{ display: 'flex', gap: 'var(--space-lg)', alignItems: 'center' }}>
+            {navLinks.map(link => (
+              <button key={link.path} onClick={() => navigate(link.path)} style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: location.pathname === link.path ? 'var(--accent-cream)' : 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 2, position: 'relative', padding: '4px 0', transition: 'color 0.2s' }}>
+                {link.label}
+                {location.pathname === link.path && <motion.span layoutId="nav-underline" style={{ position: 'absolute', bottom: -2, left: 0, right: 0, height: 2, background: 'var(--accent-fire)', borderRadius: 1 }} />}
+              </button>
+            ))}
+          </div>
 
           {/* Theme toggle */}
           <ThemeToggle />
+
+          {/* Hamburger (mobile only) */}
+          <button
+            className="nav-hamburger-btn"
+            aria-label="Toggle menu"
+            onClick={() => setMobileMenuOpen(prev => !prev)}
+            style={{ display: 'none', flexDirection: 'column', gap: 5, padding: 8, width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <span style={{ display: 'block', width: 20, height: 2, background: 'var(--accent-cream)', borderRadius: 1, transition: 'transform 0.2s', transform: mobileMenuOpen ? 'translateY(7px) rotate(45deg)' : 'none' }} />
+            <span style={{ display: 'block', width: 20, height: 2, background: 'var(--accent-cream)', borderRadius: 1, opacity: mobileMenuOpen ? 0 : 1, transition: 'opacity 0.2s' }} />
+            <span style={{ display: 'block', width: 20, height: 2, background: 'var(--accent-cream)', borderRadius: 1, transition: 'transform 0.2s', transform: mobileMenuOpen ? 'translateY(-7px) rotate(-45deg)' : 'none' }} />
+          </button>
 
           {/* Cart */}
           <button onClick={onCartClick} style={{ position: 'relative', padding: 8, animation: bounce ? 'shake 0.4s ease' : 'none' }}>
@@ -291,6 +308,31 @@ function Navbar({ cartCount, onCartClick }: { cartCount: number; onCartClick: ()
           )}
         </div>
       </div>
+
+      {/* Mobile dropdown menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="nav-mobile-menu glass"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            style={{ overflow: 'hidden', borderTop: '1px solid rgba(255,255,255,0.06)' }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', padding: 'var(--space-md) var(--space-lg)' }}>
+              {navLinks.map(link => (
+                <button
+                  key={link.path}
+                  onClick={() => { navigate(link.path); setMobileMenuOpen(false); }}
+                  style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', textAlign: 'left', padding: '14px 0', color: location.pathname === link.path ? 'var(--accent-cream)' : 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 2, borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
