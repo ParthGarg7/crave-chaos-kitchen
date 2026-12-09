@@ -403,7 +403,7 @@ img {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 540px) {
   .nav-links-desktop {
     display: none !important;
   }
@@ -411,7 +411,9 @@ img {
   .nav-hamburger-btn {
     display: flex !important;
   }
+}
 
+@media (max-width: 768px) {
   .restaurant-grid {
     grid-template-columns: 1fr !important;
   }
