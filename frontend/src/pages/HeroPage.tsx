@@ -147,7 +147,7 @@ export default function HeroPage({ navigate }: { navigate: (p: string) => void }
                 {/* Left 55% */}
                 <div className="hero-left" style={{ width: '55%', minHeight: '70vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                     {/* Eyebrow */}
-                    <motion.div variants={container} initial="hidden" animate="show" style={{ display: 'flex', gap: 'var(--space-md)', marginBottom: 'var(--space-lg)' }}>
+                    <motion.div variants={container} initial="hidden" animate="show" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-md)', marginBottom: 'var(--space-lg)' }}>
                         {['LATE NIGHT', '•', 'PREMIUM DELIVERY', '•', '30 MIN'].map((t, i) => (
                             <motion.span key={i} variants={fadeIn} style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', letterSpacing: 4, textTransform: 'uppercase', color: 'var(--text-muted)' }}>{t}</motion.span>
                         ))}
@@ -176,7 +176,7 @@ export default function HeroPage({ navigate }: { navigate: (p: string) => void }
                     </motion.div>
 
                     {/* Stats */}
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} style={{ display: 'flex', gap: 'var(--space-lg)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-lg)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         {[
                             { val: 247, suf: '', label: 'restaurants' },
                             { val: 18, suf: '', label: 'min avg delivery' },
